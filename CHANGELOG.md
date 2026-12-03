@@ -2,6 +2,18 @@
 
 All notable changes to Joe's PF2e Stuff are documented here. Versioning is date-based (`YYYY.MM.DD`).
 
+## 2026.12.02
+
+### Fixed
+
+- **Hero Points** - awarding Hero Points no longer gives points or Hero Action cards to minions such as animal companions in the Party.
+
+## 2026.11.05
+
+### Fixed
+
+- **Recall Knowledge** now detects secret Recall Knowledge checks rolled through PF2e HUD for a single skill, so the GM outcome prompt appears for those rolls like it already did for the other roll methods.
+
 ## 2026.10.21
 
 ### Changed

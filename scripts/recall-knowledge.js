@@ -613,10 +613,18 @@ Hooks.on("createChatMessage", async (msg) => {
 	const rollingUserId = msg.author?.id ?? msg.userId;
 	let creatureUuid    = null;
 
-	// Path 1: PF2e system / workbench — flags.pf2e.context present
+	// Path 1: PF2e system / workbench / HUD single-skill — flags.pf2e.context present.
+	// Gate on msg.blind (message-level), not ctx.rollMode: PF2e HUD single-skill rolls
+	// leave ctx.rollMode undefined even though the message is a blind secret roll.
 	const ctx = msg.flags?.pf2e?.context;
-	if (ctx?.options?.includes("action:recall-knowledge") && ctx.rollMode === "blindroll") {
+	if (ctx?.options?.includes("action:recall-knowledge") && msg.blind) {
 		creatureUuid = ctx.target?.actor ?? _rkPending[rollingUserId]?.creatureUuid;
+		// HUD single-skill rolls don't persist ctx.target; fall back to the rolling
+		// user's current target token (targeting is broadcast to all clients).
+		if (!creatureUuid) {
+			const targets = game.users.get(rollingUserId)?.targets;
+			creatureUuid = (targets ? [...targets][0] : null)?.actor?.uuid;
+		}
 		delete _rkPending[rollingUserId];
 	}
 

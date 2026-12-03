@@ -276,7 +276,7 @@ function restoreKingmakerHexTools() {
 	}
 
 	if (game.modules.get("pf2e-kingmaker-helper")?.active && game.coloredAndIconsLayer) {
-		game.coloredAndIconsLayer.visible = state.colored ?? state.hex;
+		game.coloredAndIconsLayer.visible = true;
 		game.coloredAndIconsLayer.draw();
 	}
 }
@@ -385,6 +385,9 @@ export async function heroPointMacro() {
 
 	for (const actor of partyActors) {
 		if (!actor || updatedActorIds.has(actor.id)) continue;
+
+		// Minions (animal companions etc.) get neither points nor cards
+		if (actor.traits?.has("minion")) continue;
 
 		const heroPoints = actor.system?.resources?.heroPoints;
 		if (!heroPoints) continue;
