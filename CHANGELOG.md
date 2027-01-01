@@ -2,6 +2,12 @@
 
 All notable changes to Joe's PF2e Stuff are documented here. Versioning is date-based (`YYYY.MM.DD`).
 
+## 2027.01.01
+
+### Removed
+
+- **Cleanup** - removed TimerAlarm.js as it is unused. The timer and script moved to [Joe's Foundry Stuff](https://github.com/thejoester/joes-foundry-stuff).
+
 ## 2026.12.02
 
 ### Fixed
